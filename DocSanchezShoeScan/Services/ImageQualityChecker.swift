@@ -16,7 +16,6 @@ struct ImageQualityChecker: Sendable {
         var darkWarn = 0.27
         var brightWarn = 0.93
         var salientMinCoverage = 0.06
-        var salientMaxCoverage = 0.96
         var salientCenterTolerance = 0.30
     }
 
@@ -100,7 +99,7 @@ struct ImageQualityChecker: Sendable {
                                                VNGenerateObjectnessBasedSaliencyImageRequest()]
         for request in requests {
             for (stage, devices) in (try? request.supportedComputeStageDevices) ?? [:] {
-                if let cpu = devices.first(where: { if case .cpu = $0 { return true } else { return false } }) { try? request.setComputeDevice(cpu, for: stage) }
+                if let cpu = devices.first(where: { if case .cpu = $0 { return true } else { return false } }) { request.setComputeDevice(cpu, for: stage) }
             }
             do { try handler.perform([request]) } catch { continue }
             guard let obs = request.results?.first as? VNSaliencyImageObservation else { continue }

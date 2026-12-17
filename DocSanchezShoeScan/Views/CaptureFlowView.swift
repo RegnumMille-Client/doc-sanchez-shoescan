@@ -60,8 +60,6 @@ final class ScanSession {
         }
     }
 
-    var allCaptured: Bool { ShoeAngle.allCases.allSatisfy { captures[$0] != nil } }
-
     /// Normalizes + runs quality checks off the main thread.
     nonisolated static func prepare(_ image: UIImage) async -> (NormalizedImage, ImageQualityReport)? {
         await Task.detached(priority: .userInitiated) {

@@ -201,9 +201,10 @@ final class MockShoeAnalysisService: ShoeAnalysisService, @unchecked Sendable {
 ///
 /// To switch the app to the real API, create this conformer and inject it in `AppEnvironment`:
 ///
+///     guard let baseURL = URL(string: "https://api.docsanchez.example") else { return }
 ///     let service: ShoeAnalysisService = CloudShoeAnalysisService(
-///         baseURL: URL(string: "https://api.docsanchez.example")!,
-///         tokenProvider: { KeychainTokenStore.shared.token })
+///         baseURL: baseURL,
+///         tokenProvider: { /* return the API token from secure storage */ nil })
 ///
 /// Expected contract (to confirm with Doc Sanchez):
 ///   POST {baseURL}/v1/shoe-scans            multipart/form-data
@@ -224,20 +225,5 @@ struct CloudShoeAnalysisService: ShoeAnalysisService {
     func analyze(request: ShoeScanRequest) async throws -> ShoeAnalysisOutcome {
         // Intentionally not wired up in the prototype (no backend in scope).
         throw ShoeAnalysisError.notConfigured
-
-        // Reference implementation sketch:
-        // let boundary = "Boundary-\(UUID().uuidString)"
-        // var req = URLRequest(url: baseURL.appending(path: "v1/shoe-scans"))
-        // req.httpMethod = "POST"
-        // req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        // if let token = tokenProvider() { req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
-        // req.httpBody = MultipartBuilder(boundary: boundary)
-        //     .field("scan_id", request.scanID.uuidString)
-        //     .field("side", request.side.rawValue)
-        //     .file("top", request.images[.top]!.jpegData, mime: "image/jpeg")
-        //     ...
-        //     .build()
-        // let (data, response) = try await session.data(for: req)
-        // map 200 -> .completed(decode), 422 -> .retakeRequired(angle, reason)
     }
 }

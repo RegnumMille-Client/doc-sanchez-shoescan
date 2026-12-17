@@ -164,6 +164,17 @@ struct HomeView: View {
                 Text("\(group.scans.count)").font(.caption.weight(.semibold))
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(Theme.accentSoft, in: Capsule())
+                Menu {
+                    Button(role: .destructive) {
+                        if selectedShoeID == group.shoe.id { selectedShoeID = nil }
+                        history.deleteShoe(group.shoe)
+                    } label: {
+                        Label("Delete Shoe & Scans", systemImage: "trash")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle").font(.title3)
+                }
+                .accessibilityLabel("More options for \(group.shoe.name)")
                 Button {
                     selectedShoeID = group.shoe.id
                     activeScan = ScanLaunch(shoe: group.shoe)

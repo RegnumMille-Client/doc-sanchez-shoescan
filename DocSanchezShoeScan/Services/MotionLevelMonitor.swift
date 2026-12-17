@@ -15,7 +15,6 @@ final class MotionLevelMonitor {
     private(set) var bubbleY: Double = 0
     private(set) var isLevel = false
     private(set) var isAvailable = CMMotionManager().isDeviceMotionAvailable
-    private(set) var rollDegrees: Double = 0
 
     var targetPose: TargetPose = .flatOverhead
 
@@ -37,7 +36,7 @@ final class MotionLevelMonitor {
                 let decay = max(0, 1 - t / 1.6)
                 let pitch = 7.0 * decay * cos(t * 3.1)
                 let roll = 5.0 * decay * sin(t * 2.3)
-                self.apply(tilt: (pitch * pitch + roll * roll).squareRoot(), x: roll / 15, y: pitch / 15, roll: roll)
+                self.apply(tilt: (pitch * pitch + roll * roll).squareRoot(), x: roll / 15, y: pitch / 15)
             }
         }
         #else
@@ -66,21 +65,18 @@ final class MotionLevelMonitor {
         case .flatOverhead:
             // Flat: gravity aligned with z (|gz| ~ 1) regardless of screen facing up or down.
             let tilt = acos(min(1, abs(gz))) * rad2deg
-            let roll = atan2(gx, abs(gz)) * rad2deg
-            apply(tilt: tilt, x: gx, y: gy, roll: roll)
+            apply(tilt: tilt, x: gx, y: gy)
         case .uprightEyeLevel:
             // Upright portrait: gravity points toward the bottom of the phone (gy ~ -1).
             let tilt = acos(min(1, max(-1, -gy))) * rad2deg
-            let roll = atan2(gx, -gy) * rad2deg
-            apply(tilt: tilt, x: gx, y: gz, roll: roll)
+            apply(tilt: tilt, x: gx, y: gz)
         }
     }
 
-    private func apply(tilt: Double, x: Double, y: Double, roll: Double) {
+    private func apply(tilt: Double, x: Double, y: Double) {
         tiltDegrees = tilt
         bubbleX = max(-1, min(1, x * 2.2))
         bubbleY = max(-1, min(1, y * 2.2))
-        rollDegrees = roll
         isLevel = tilt <= Self.levelToleranceDegrees
     }
 }

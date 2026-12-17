@@ -21,7 +21,13 @@ struct CameraPreviewView: UIViewRepresentable {
 
     final class PreviewUIView: UIView {
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
-        var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+        // Safe: layerClass above guarantees the backing layer is an AVCaptureVideoPreviewLayer.
+        var previewLayer: AVCaptureVideoPreviewLayer {
+            guard let preview = layer as? AVCaptureVideoPreviewLayer else {
+                preconditionFailure("Expected AVCaptureVideoPreviewLayer backing layer")
+            }
+            return preview
+        }
         var onTap: ((CGPoint, CGPoint) -> Void)?
 
         override init(frame: CGRect) {
@@ -64,7 +70,7 @@ enum ShoeOutline {
                     return w0 + (w1 - w0) * s
                 }
             }
-            return prof.last!.1
+            return prof.last?.1 ?? 0
         }
         var right: [CGPoint] = []
         var left: [CGPoint] = []
@@ -79,9 +85,10 @@ enum ShoeOutline {
         p.addCurve(to: right[0], control1: CGPoint(x: rect.midX + rect.width * 0.12, y: rect.minY - rect.height * 0.015),
                    control2: CGPoint(x: rect.midX - rect.width * 0.12, y: rect.minY - rect.height * 0.015))
         for pt in right { p.addLine(to: pt) }
-        let last = right.last!
-        p.addQuadCurve(to: CGPoint(x: last.x - rect.width * 0.40, y: last.y),
-                       control: CGPoint(x: rect.midX, y: rect.maxY + rect.height * 0.03))
+        if let last = right.last {
+            p.addQuadCurve(to: CGPoint(x: last.x - rect.width * 0.40, y: last.y),
+                           control: CGPoint(x: rect.midX, y: rect.maxY + rect.height * 0.03))
+        }
         for pt in left.reversed() { p.addLine(to: pt) }
         p.closeSubpath()
         return p

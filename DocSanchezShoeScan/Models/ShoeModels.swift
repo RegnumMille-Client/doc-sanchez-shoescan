@@ -89,7 +89,6 @@ struct CapturedShoeImage: Codable, Sendable, Equatable {
     var source: CaptureSource
     var quality: ImageQualityReport?
 
-    var dimensionSummary: String { "\(pixelWidth)×\(pixelHeight) · \(byteCount / 1024) KB JPEG" }
 }
 
 enum CaptureSource: String, Codable, Sendable {

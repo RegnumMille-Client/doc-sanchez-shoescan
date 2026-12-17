@@ -20,7 +20,7 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     @ObservationIgnored let session = AVCaptureSession()
     @ObservationIgnored private let photoOutput = AVCapturePhotoOutput()
-    @ObservationIgnored private let sessionQueue = DispatchQueue(label: "com.matthewsykes.docsanchez.shoescan.camera")
+    @ObservationIgnored private let sessionQueue = DispatchQueue(label: "com.docsanchez.shoescan.camera")
     @ObservationIgnored private var device: AVCaptureDevice?
     @ObservationIgnored private var configured = false
     @ObservationIgnored private var captureContinuation: CheckedContinuation<UIImage, Error>?

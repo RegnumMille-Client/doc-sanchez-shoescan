@@ -42,11 +42,13 @@ analysisService = MockShoeAnalysisService(latency: demo.isDemo ? .milliseconds(3
 to:
 
 ```swift
-analysisService = CloudShoeAnalysisService(baseURL: URL(string: "https://api.docsanchez.example")!,
-                                           tokenProvider: { /* return the API token */ nil })
+if let baseURL = URL(string: "https://api.docsanchez.example") {
+    analysisService = CloudShoeAnalysisService(baseURL: baseURL,
+                                               tokenProvider: { /* return the API token */ nil })
+}
 ```
 
-Then complete the request/response mapping sketched in `CloudShoeAnalysisService`. The expected contract below is a proposal to confirm with Doc Sanchez:
+Then implement the request/response mapping in `CloudShoeAnalysisService`, following the contract documented there. The expected contract below is a proposal to confirm with Doc Sanchez:
 
 ```
 POST {baseURL}/v1/shoe-scans            multipart/form-data
@@ -141,7 +143,7 @@ xcodebuild test -project DocSanchezShoeScan.xcodeproj -scheme DocSanchezShoeScan
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro'
 ```
 
-The unit tests cover image normalization, the sharpness / lighting / framing checks, the mock analysis scenarios (including retake rejection), and scan history grouping and persistence.
+The unit tests cover image normalization, the sharpness / lighting / framing checks, the mock analysis scenarios (including retake rejection), the cloud service stub contract, the capture session flow (including retakes that keep the other two angles), scan history grouping, deletion, and persistence, and the demo launch configuration.
 
 ## Disclaimer
 

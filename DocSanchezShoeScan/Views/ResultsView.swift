@@ -23,16 +23,16 @@ struct ResultsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 8) {
-                HStack(alignment: .top, spacing: 6) {
-                    Image(systemName: "info.circle.fill").foregroundStyle(Theme.accent)
-                    Text(WellnessDisclaimer.short).foregroundStyle(.secondary)
-                    Spacer(minLength: 0)
-                }
-                .font(.caption)
-                HStack(spacing: 12) {
-                    Button("Scan Again", action: onScanAgain).buttonStyle(SecondaryButtonStyle())
-                    Button("Done", action: onDone).buttonStyle(PrimaryButtonStyle())
-                }
+                    HStack(alignment: .top, spacing: 6) {
+                        Image(systemName: "info.circle.fill").foregroundStyle(Theme.accent)
+                        Text(WellnessDisclaimer.short).foregroundStyle(.secondary)
+                        Spacer(minLength: 0)
+                    }
+                    .font(.caption)
+                    HStack(spacing: 12) {
+                        Button("Scan Again", action: onScanAgain).buttonStyle(SecondaryButtonStyle())
+                        Button("Done", action: onDone).buttonStyle(PrimaryButtonStyle())
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)

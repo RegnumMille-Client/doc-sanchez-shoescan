@@ -3,7 +3,6 @@ import SwiftUI
 enum Theme {
     static let accent = Color(red: 0.05, green: 0.45, blue: 0.50)
     static let accentSoft = Color(red: 0.05, green: 0.45, blue: 0.50).opacity(0.12)
-    static let navy = Color(red: 0.13, green: 0.20, blue: 0.33)
     static let orange = Color(red: 0.91, green: 0.48, blue: 0.25)
     static let pass = Color(red: 0.16, green: 0.62, blue: 0.38)
     static let warn = Color(red: 0.90, green: 0.60, blue: 0.12)

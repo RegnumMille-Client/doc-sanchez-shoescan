@@ -259,7 +259,7 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "ShoeScan uses the camera to photograph your shoe from the top, bottom, and back for wear analysis.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ShoeScan can use photos from your library to test the shoe scan flow.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ShoeScan can use a photo from your library as one of the shoe angles in a scan.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -292,7 +292,7 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "ShoeScan uses the camera to photograph your shoe from the top, bottom, and back for wear analysis.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ShoeScan can use photos from your library to test the shoe scan flow.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "ShoeScan can use a photo from your library as one of the shoe angles in a scan.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
