@@ -1,0 +1,42 @@
+# Xcode build output
+build/
+DerivedData/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+*.hmap
+*.moved-aside
+
+# Xcode user-specific state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.xcworkspace/xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
+._*
+
+# Signing material (never commit)
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.key
+*.pem
+
+# Secrets / local config
+.env
+.env.*
+
+# Logs
+*.log
+
+# Local test artifacts
+screenshots-test.png
